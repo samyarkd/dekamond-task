@@ -51,4 +51,9 @@
   &:focus {
     outline: 2px solid hsl(0, 0%, 0%);
   }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
 }

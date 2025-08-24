@@ -7,6 +7,7 @@ import z from "zod";
 import Button from "~/components/ui/button";
 import Input from "~/components/ui/input";
 
+import { useLoginMutation } from "~/hooks/login.mutation";
 import styles from "~/styles/components/auth/login-form.module.scss";
 
 const schema = z.object({
@@ -25,9 +26,10 @@ const LoginForm = () => {
   } = useForm({
     resolver: zodResolver(schema),
   });
+  const loginMutation = useLoginMutation();
 
-  const onSubmit = (data: z.infer<typeof schema>) => {
-    console.log("submit", data);
+  const onSubmit = async (_data: z.infer<typeof schema>) => {
+    loginMutation.mutate();
   };
 
   return (
@@ -40,7 +42,12 @@ const LoginForm = () => {
         error={errors.phone?.message}
         {...register("phone")}
       />
-      <Button type="submit" size="sm" variant="ghost">
+      <Button
+        type="submit"
+        size="sm"
+        variant="ghost"
+        disabled={loginMutation.isPending}
+      >
         Login
       </Button>
     </form>
