@@ -4,10 +4,11 @@ import classNames from "classnames";
 import styles from "~/styles/components/ui/input.module.scss";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  error?: string;
   label: string;
 }
 
-const Input = ({ className, ...props }: InputProps) => {
+const Input = ({ className, error, ...props }: InputProps) => {
   return (
     <div className={styles.inputContainer}>
       <label className={styles.label} htmlFor={props.id}>
@@ -19,6 +20,7 @@ const Input = ({ className, ...props }: InputProps) => {
         title={props.label || props.title}
         {...props}
       />
+      {error && <p className={styles.error}>{error}</p>}
     </div>
   );
 };
