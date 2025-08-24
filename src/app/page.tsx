@@ -1,4 +1,4 @@
-import styles from "./index.module.scss";
+import styles from "~/styles/auth/index.module.scss";
 
 export default function Home() {
   return <main className={styles.main}>hello homies</main>;
